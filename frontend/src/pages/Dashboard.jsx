@@ -116,11 +116,11 @@ export default function Dashboard() {
               </div>
               <div className="card card-hover animate-slide-up animate-slide-up-delay-2">
                 <h3>Total Projects</h3>
-                <p className="stat-value">{stats?.totalProjects ?? 0}</p>
+                <p className="stat-value">{recentProjects.length}</p>
               </div>
               <div className="card card-hover animate-slide-up animate-slide-up-delay-3">
                 <h3>Total Tasks</h3>
-                <p className="stat-value">{stats?.totalTasks ?? 0}</p>
+                <p className="stat-value">{myTasks.length}</p>
               </div>
             </>
           ) : (

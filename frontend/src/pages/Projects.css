@@ -2,10 +2,13 @@
    PROJECTS PAGE
    ========================= */
    .projects-page {
+    max-width: 1200px;         /* Keeps content centered in a frame */
+    margin: 0 auto;            /* Centers the page */
     padding: 2rem;
     background-color: var(--background-bg);
     min-height: calc(100vh - 64px);
     animation: fadeIn 0.5s ease-out;
+    box-sizing: border-box;
   }
   
   .projects-header {
@@ -27,7 +30,7 @@
      ========================= */
   .primary-btn {
     background-color: var(--primary-color);
-    color: #1c1c1c; /* Dark grey text on off-white button */
+    color: #1c1c1c;             /* Muted dark text for Foggy theme */
     border: none;
     padding: 0.625rem 1.25rem;
     border-radius: var(--radius-md);
@@ -38,16 +41,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    /* Softer shadow for foggy theme */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
   
   .primary-btn:hover {
     background-color: var(--primary-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   }
-  
   
   /* =========================
      PROJECT GRID
@@ -73,27 +74,11 @@
   .project-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
-    /* Use text-light for a subtle misty border on hover */
-    border-color: var(--text-light);
-  }
-  
-  .project-card h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-main);
-    margin: 0 0 0.5rem 0;
-  }
-  
-  .project-card p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 1rem;
-    flex-grow: 1;
+    border-color: var(--text-light); /* Softer highlight */
   }
   
   /* =========================
-     STATUS BADGES (Foggy Theme - Desaturated)
+     STATUS BADGES (Desaturated Fog)
      ========================= */
   .status {
     display: inline-block;
@@ -123,7 +108,7 @@
   }
   
   /* =========================
-     CARD ACTIONS
+     CARD ACTIONS (Framed Fix)
      ========================= */
   .card-actions {
     margin-top: 1rem;
@@ -131,36 +116,27 @@
     gap: 0.75rem;
     border-top: 1px solid var(--border-subtle);
     padding-top: 1rem;
+    width: 100%;                /* Ensures it stays within card bounds */
   }
   
   .card-actions button {
     border: 1px solid var(--border-subtle);
     background: var(--surface-light);
-    padding: 0.5rem 1rem;
+    padding: 0.5rem;
     border-radius: var(--radius-md);
     cursor: pointer;
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: var(--transition-fast);
-    flex: 1;
-  }
-  
-  .card-actions button:hover {
-    background-color: #444444;
-    border-color: #666666;
-    color: var(--text-main);
+    flex: 1;                    /* Equal width within the frame */
+    max-width: 120px;           /* Prevents oversized buttons */
   }
   
   .card-actions .danger {
-    color: #e76f51; /* Muted Terracotta */
-    border-color: rgba(231, 111, 81, 0.3);
+    color: #e76f51;             /* Muted Terracotta */
+    border-color: rgba(231, 111, 81, 0.2);
     background-color: rgba(231, 111, 81, 0.05);
-  }
-  
-  .card-actions .danger:hover {
-    background-color: rgba(231, 111, 81, 0.15);
-    border-color: #e76f51;
   }
   
   /* =========================
@@ -169,97 +145,28 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(28, 28, 28, 0.8); /* Foggy dark overlay */
+    background: rgba(28, 28, 28, 0.8); 
     backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 50;
-    animation: fadeIn 0.2s ease-out;
   }
   
   .modal {
     background: var(--surface-white);
-    width: 90%;
+    width: 95%;
     max-width: 500px;
-    padding: 2.5rem;
+    padding: 2rem;
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
     border: 1px solid var(--border-subtle);
-    animation: slideUp 0.3s ease-out;
-  }
-  
-  .modal h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-  }
-  
-  .modal label {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-bottom: 0.5rem;
   }
   
   .modal input,
   .modal textarea,
   .modal select {
-    width: 100%;
-    margin-bottom: 1.25rem;
-    padding: 0.875rem;
-    background-color: #202020; /* Darker inset grey */
+    background-color: #202020; /* Darker inset */
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
     color: var(--text-main);
-    font-family: inherit;
-    font-size: 0.95rem;
-    transition: var(--transition-fast);
-    box-sizing: border-box;
-  }
-  
-  .modal input:focus,
-  .modal textarea:focus,
-  .modal select:focus {
-    outline: none;
-    border-color: #666666;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
-  }
-  
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  
-  .modal-actions button {
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.95rem;
-  }
-  
-  .modal-actions button[type="button"] {
-    background: var(--surface-light);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-  }
-  
-  .modal-actions button[type="button"]:hover {
-    background: #444444;
-    color: var(--text-main);
-  }
-  
-  .modal-actions button[type="submit"] {
-    background: var(--primary-color);
-    color: #1c1c1c;
-  }
-  
-  .modal-actions button[type="submit"]:hover {
-    background: var(--primary-hover);
+    padding: 0.75rem;
   }

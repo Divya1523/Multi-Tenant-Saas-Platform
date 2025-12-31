@@ -35,6 +35,7 @@
     box-shadow: var(--shadow-md);
     transition: var(--transition-fast);
     position: relative;
+    /* Use the subtle border variable instead of rgba black */
     border: 1px solid var(--border-subtle);
   }
   
@@ -56,13 +57,17 @@
   }
   
   /* Hover / clickable */
+  .card.clickable {
+    cursor: pointer;
+  }
+  
   .card.clickable:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
-    border-color: #666666; /* Subtle misty border on hover */
+    border-color: var(--secondary-color);
   }
   
-  /* Left border accent - Muted for Foggy aesthetic */
+  /* Left border accent - adjusted for better visibility on dark */
   .card::before {
     content: "";
     position: absolute;
@@ -71,16 +76,16 @@
     bottom: 1rem;
     width: 4px;
     border-radius: 0 4px 4px 0;
-    background: var(--text-light);
-    opacity: 0.6;
+    background: var(--secondary-color);
+    opacity: 0.8;
   }
   
   .card.card-success::before {
-    background: var(--success-color); /* Muted Sage */
+    background: var(--success-color);
   }
   
   .card.card-warning::before {
-    background: var(--warning-color); /* Muted Gold */
+    background: var(--warning-color);
   }
   
   /* =========================
@@ -117,8 +122,8 @@
   
   .recent-project-card,
   .task-card {
-    /* Inset grey look to create depth against the card surface */
-    background: #202020; 
+    /* Darker than the section background to create depth */
+    background: #12141a; 
     padding: 1.25rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
@@ -129,9 +134,9 @@
   
   .recent-project-card:hover,
   .task-card:hover {
-    background: #2a2a2a;
+    background: #21262d;
     transform: translateY(-2px);
-    border-color: #555555;
+    border-color: var(--secondary-color);
     box-shadow: var(--shadow-sm);
   }
   
@@ -150,7 +155,7 @@
     margin: 0;
   }
   
-  /* Arrow indicator - Muted Foggy look */
+  /* Arrow indicator for projects */
   .recent-project-card::after {
     content: "→";
     position: absolute;
@@ -158,19 +163,37 @@
     top: 50%;
     transform: translateY(-50%) translateX(-10px);
     opacity: 0;
-    color: var(--text-main);
+    color: var(--secondary-color);
     transition: var(--transition-fast);
     font-weight: bold;
   }
   
+  .recent-project-card:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+  
   /* Task specific styling */
   .task-card {
-    border-left: 4px solid var(--text-light);
+    background: #12141a;
+    border-left: 4px solid var(--secondary-color);
     padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all 0.2s ease-in-out;
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
   }
   
   .task-card:hover {
-    border-left-color: var(--text-main);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-left-color: var(--primary-color);
   }
   
   .task-meta {
@@ -181,8 +204,13 @@
     color: var(--text-secondary);
   }
   
+  .task-meta-label {
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  
   /* =========================
-     STATUS BADGES (Muted Foggy Style)
+     STATUS BADGES (Translucent Style)
      ========================= */
   .status {
     display: inline-flex;
@@ -193,27 +221,26 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.025em;
-    border: 1px solid rgba(255, 255, 255, 0.05);
   }
   
   .status.active, .status.in_progress {
-    background: rgba(160, 160, 160, 0.15);
-    color: #d0d0d0;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
   }
   
   .status.completed {
-    background: rgba(163, 177, 138, 0.2); /* Muted Sage Green */
-    color: #a3b18a;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
   }
   
   .status.archived {
-    background: rgba(112, 112, 112, 0.15);
-    color: #888888;
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
   }
   
   .status.todo {
-    background: rgba(233, 196, 106, 0.15); /* Muted Gold */
-    color: #e9c46a;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
   }
   
   /* FILTER / SELECT */
@@ -221,7 +248,7 @@
     padding: 0.5rem 2rem 0.5rem 1rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
-    background-color: #181818;
+    background-color: #0b0d11;
     color: var(--text-main);
     font-size: 0.9rem;
     cursor: pointer;
@@ -229,6 +256,6 @@
   }
   
   select:focus {
-    border-color: #666666;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
   }
