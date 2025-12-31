@@ -23,11 +23,11 @@
   }
   
   /* =========================
-     BUTTONS (Graphite Style)
+     BUTTONS (Foggy Grey Style)
      ========================= */
   .primary-btn {
     background-color: var(--primary-color);
-    color: #0f1115; /* High contrast black on white */
+    color: #1c1c1c; /* Dark grey text on off-white button */
     border: none;
     padding: 0.625rem 1.25rem;
     border-radius: var(--radius-md);
@@ -38,13 +38,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    box-shadow: 0 4px 14px 0 rgba(255, 255, 255, 0.1);
+    /* Softer shadow for foggy theme */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
   
   .primary-btn:hover {
     background-color: var(--primary-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
   
   
@@ -72,7 +73,8 @@
   .project-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
-    border-color: var(--secondary-color);
+    /* Use text-light for a subtle misty border on hover */
+    border-color: var(--text-light);
   }
   
   .project-card h3 {
@@ -91,7 +93,7 @@
   }
   
   /* =========================
-     STATUS BADGES (Dark Theme)
+     STATUS BADGES (Foggy Theme - Desaturated)
      ========================= */
   .status {
     display: inline-block;
@@ -102,21 +104,22 @@
     text-transform: uppercase;
     letter-spacing: 0.025em;
     margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
   
   .status.active {
-    background: rgba(59, 130, 246, 0.15);
-    color: #60a5fa;
+    background: rgba(160, 160, 160, 0.15);
+    color: #d0d0d0;
   }
   
   .status.completed {
-    background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
+    background: rgba(163, 177, 138, 0.2); /* Muted Sage */
+    color: #a3b18a;
   }
   
   .status.archived {
-    background: rgba(148, 163, 184, 0.15);
-    color: #94a3b8;
+    background: rgba(112, 112, 112, 0.15);
+    color: #888888;
   }
   
   /* =========================
@@ -132,7 +135,7 @@
   
   .card-actions button {
     border: 1px solid var(--border-subtle);
-    background: #21262d;
+    background: var(--surface-light);
     padding: 0.5rem 1rem;
     border-radius: var(--radius-md);
     cursor: pointer;
@@ -144,20 +147,20 @@
   }
   
   .card-actions button:hover {
-    background-color: #30363d;
-    border-color: var(--text-light);
+    background-color: #444444;
+    border-color: #666666;
     color: var(--text-main);
   }
   
   .card-actions .danger {
-    color: #f87171;
-    border-color: rgba(239, 68, 68, 0.3);
-    background-color: rgba(239, 68, 68, 0.05);
+    color: #e76f51; /* Muted Terracotta */
+    border-color: rgba(231, 111, 81, 0.3);
+    background-color: rgba(231, 111, 81, 0.05);
   }
   
   .card-actions .danger:hover {
-    background-color: rgba(239, 68, 68, 0.15);
-    border-color: #ef4444;
+    background-color: rgba(231, 111, 81, 0.15);
+    border-color: #e76f51;
   }
   
   /* =========================
@@ -166,8 +169,8 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7); /* Darker overlay for better focus */
-    backdrop-filter: blur(8px);
+    background: rgba(28, 28, 28, 0.8); /* Foggy dark overlay */
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -208,7 +211,7 @@
     width: 100%;
     margin-bottom: 1.25rem;
     padding: 0.875rem;
-    background-color: #0b0d11;
+    background-color: #202020; /* Darker inset grey */
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     color: var(--text-main);
@@ -222,8 +225,8 @@
   .modal textarea:focus,
   .modal select:focus {
     outline: none;
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #666666;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
   }
   
   .modal-actions {
@@ -242,19 +245,19 @@
   }
   
   .modal-actions button[type="button"] {
-    background: #21262d;
+    background: var(--surface-light);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
   }
   
   .modal-actions button[type="button"]:hover {
-    background: #30363d;
+    background: #444444;
     color: var(--text-main);
   }
   
   .modal-actions button[type="submit"] {
     background: var(--primary-color);
-    color: #0f1115;
+    color: #1c1c1c;
   }
   
   .modal-actions button[type="submit"]:hover {

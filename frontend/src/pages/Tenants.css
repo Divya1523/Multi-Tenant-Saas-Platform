@@ -16,11 +16,11 @@
     background: var(--surface-white);
     border-radius: var(--radius-xl);
     padding: 0;
-    /* Deepened shadow for high-end dark feel */
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    /* Softened shadow to match the foggy aesthetic */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
     max-width: 100%;
     overflow: hidden;
-    /* Border matching the graphite theme */
+    /* Border using the foggy grey subtle variable */
     border: 1px solid var(--border-subtle);
 }
 
@@ -33,7 +33,7 @@
 .tenants-table td {
     text-align: left;
     padding: 1rem 1.5rem;
-    /* Use the subtle border instead of the light gray #f3f4f6 */
+    /* Misty border between rows */
     border-bottom: 1px solid var(--border-subtle);
     color: var(--text-secondary);
     font-size: 0.95rem;
@@ -41,8 +41,8 @@
 
 .tenants-table th {
     font-weight: 600;
-    /* Darker slate for header row to differentiate from data rows */
-    background-color: #12141a; 
+    /* Medium charcoal for header to create a soft separation */
+    background-color: #222222; 
     color: var(--text-main);
     text-transform: uppercase;
     font-size: 0.75rem;
@@ -55,8 +55,8 @@
 }
 
 .tenants-table tr:hover td {
-    /* Subtle graphite highlight on hover */
-    background-color: #21262d;
+    /* Foggy highlight on hover - uses surface-light from your theme */
+    background-color: var(--surface-light);
     color: var(--text-main);
 }
 
@@ -65,7 +65,7 @@
 .tenants-table td:nth-child(1) {
     width: 25%;
     text-align: left;
-    color: var(--text-main); /* Emphasize tenant name */
+    color: var(--text-main); /* Keeping the name emphasized in soft white */
 }
 
 .tenants-table th:nth-child(2),

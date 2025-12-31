@@ -16,10 +16,11 @@
   background: var(--surface-white);
   border-radius: var(--radius-xl);
   padding: 0;
-  box-shadow: var(--shadow-lg); /* Deepened shadow for dark mode */
+  /* Softer shadow for the Foggy Grey aesthetic */
+  box-shadow: var(--shadow-md); 
   max-width: 100%;
   overflow: hidden;
-  /* Dark graphite border instead of light gray */
+  /* Soft grey border */
   border: 1px solid var(--border-subtle);
 }
 
@@ -32,23 +33,23 @@
 .users-table td {
   text-align: left;
   padding: 1rem 1.5rem;
-  /* Dark graphite border between rows */
+  /* Misty border between rows */
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.95rem;
   vertical-align: middle;
 }
 
-/* Header Styling - Darker background than rows */
+/* Header Styling - Slightly darker than the card but lighter than the background */
 .users-table th {
   font-weight: 600;
-  background-color: #12141a; /* Deeper black for headers */
+  background-color: #222222; /* Foggy header bg */
   color: var(--text-main);
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   padding: 1rem 1.5rem;
-  border-bottom: 2px solid var(--border-subtle);
+  border-bottom: 1px solid #444444;
 }
 
 .users-table th:nth-child(1) { width: 40%; }
@@ -62,8 +63,8 @@
 }
 
 .users-table tr:hover td {
-  /* Subtle highlight on hover */
-  background-color: #21262d; 
+  /* Soft grey highlight on hover */
+  background-color: var(--surface-light); 
   color: var(--text-main);
 }
 
@@ -75,22 +76,24 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.025em;
+  /* Border adds structure in low-contrast themes */
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Role colors - High contrast text on muted backgrounds */
+/* Role colors - Desaturated tones to match the "Fog" vibe */
 .role-badge.tenant_admin {
-  background: rgba(59, 130, 246, 0.15); /* Muted Blue */
-  color: #60a5fa; /* Bright Blue */
+  background: rgba(136, 136, 136, 0.2); /* Muted Grey-Blue */
+  color: #b0b0b0; 
 }
 
 .role-badge.super_admin {
-  background: rgba(168, 85, 247, 0.15); /* Muted Purple */
-  color: #c084fc; /* Bright Purple */
+  background: rgba(200, 200, 200, 0.1); /* Soft Fog */
+  color: #ffffff; 
 }
 
 .role-badge.user {
-  background: rgba(148, 163, 184, 0.15); /* Muted Slate */
-  color: #cbd5e1; /* Light Slate */
+  background: rgba(85, 85, 85, 0.2); /* Darker Mist */
+  color: #909090; 
 }
 
 .loading-text,

@@ -1,58 +1,46 @@
-# Multi-Tenant SaaS Platform
+🏢 Multi-Tenant SaaS Platform
+Project & Task Management with Institutional-Grade Isolation
+🌟 The "Why"
+Managing multiple organizations under one roof is hard. Most apps struggle with data leaks or complex permission layers. I built this platform to solve that. It’s a production-ready SaaS skeleton that handles the "boring but critical" stuff—like strict data isolation, subscription limits, and audit trails—so you can focus on building features.
 
-## Project Overview
-A production-ready, multi-tenant SaaS application designed to help multiple organizations manage their teams, projects, and tasks independently. The system ensures complete strict data isolation between tenants, implements RBAC (Role-Based Access Control), and enforces subscription plan limits.
+✨ Key Features
+🔒 Hardened Multi-Tenancy: We use a shared database model but enforce strict isolation at the middleware layer. Your data never "meets" another tenant's data.
 
-## Key Features
-*   **Multi-Tenancy**: Shared database with strictly isolated data per tenant using `tenant_id`.
-*   **Authentication**: Secure JWT-based auth with auto-logout and 24h expiry.
-*   **Role-Based Access (RBAC)**: Distinct permissions for Super Admin, Tenant Admin, and Users.
-*   **Subscription Management**: Automatic enforcement of User and Project limits based on plans (Free, Pro, Enterprise).
-*   **Audit Logging**: Immutable logs for critical actions like User Creation and Project Deletion.
-*   **Responsive UI**: Fully responsive Dashboard, Project Boards, and User Management tables.
-*   **Dockerized**: Complete one-command deployment for DB, Backend, and Frontend.
+🛡️ Role-Based Power: Whether you're a Super Admin managing the whole system or a User just trying to finish a task, the RBAC system ensures you only see what you’re allowed to.
 
-## Technology Stack
-*   **Frontend**: React.js 18 (Vite), Vanilla CSS (Variables & Design System)
-*   **Backend**: Node.js, Express.js
-*   **Database**: PostgreSQL 15
-*   **Containerization**: Docker, Docker Compose
+📈 Smart Subscriptions: The system automatically knows when a tenant has reached their limit. No more manual gatekeeping of Free vs. Pro accounts.
 
-## Architecture Overview
-The system follows a 3-tier architecture with a central PostgreSQL database. Tenant isolation is enforced at the middleware layer to prevent cross-tenant data leaks.
-![Architecture](./docs/images/system-architecture.png)
+📜 Audit Integrity: Every critical action—from creating a user to deleting a project—leaves a permanent footprint in our audit logs.
 
-## Installation & Setup
+🎨 "Graphite" Dark UI: A clean, professional, high-contrast dark theme designed to reduce eye strain for teams working long hours.
 
-### Prerequisites
-*   Docker Desktop installed and running.
+🛠️ The Tech Stack
+Frontend: React 18 powered by Vite for lightning-fast HMR.
 
-### Quick Start
-1.  **Clone the repository**:
-    ```bash
-    git clone <repository-url>
-    cd saas-platform
-    ```
-2.  **Start the Application**:
-    Run the following command in the root directory:
-    ```bash
-    docker-compose up --build -d
-    ```
-3.  **Access the App**:
-    *   **Frontend**: [http://localhost:3000](http://localhost:3000)
-    *   **Backend Health**: [http://localhost:5000/api/health](http://localhost:5000/api/health)
+Backend: Node.js & Express (Robust, scalable, and stateless).
 
-### Running Tests
-To run the automated test suite inside the container:
-```bash
-docker-compose exec backend npm test
-```
+Database: PostgreSQL 15 (The gold standard for relational data integrity).
 
-## API Documentation
-Full API documentation for all 19 endpoints is available in [`docs/API.md`](./docs/API.md).
+DevOps: Docker & Docker Compose for a "it works on my machine" guarantee.
 
-## Default Credentials
-For testing, use the capabilities defined in `submission.json`:
-*   **Super Admin**: `superadmin@system.com` / `Admin@123`
-*   **Tenant Admin**: `admin@demo.com` / `Demo@123` (Tenant: `demo`)
-*   **User**: `user1@demo.com` / `User@123`
+🚀 Getting Started
+1. Prerequisites
+Make sure you have Docker Desktop installed and running.
+
+2. Setup
+Clone the project and fire it up with a single command:
+
+git clone <https://github.com/Divya1523/Multi-Tenant-Saas-Platform---23A91A61D2>
+cd saas-platform
+docker-compose up --build -d
+
+3. Check the Pulse
+Interface: http://localhost:3000
+API Health: http://localhost:5000/api/health
+
+🔑 Test Drives (Default Credentials)
+
+Role	           Email	            Password
+Super Admin	   superadmin@system.com	Admin@123
+Tenant Admin	admin@aditya.com      	aditya@123
+Standard User	user1@demo.com	        User@123
