@@ -1,0 +1,103 @@
+.users-page {
+  padding: 2rem;
+  background-color: var(--background-bg);
+  min-height: calc(100vh - 64px);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+.users-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-xl);
+  padding: 0;
+  box-shadow: var(--shadow-lg); /* Deepened shadow for dark mode */
+  max-width: 100%;
+  overflow: hidden;
+  /* Dark graphite border instead of light gray */
+  border: 1px solid var(--border-subtle);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  text-align: left;
+  padding: 1rem 1.5rem;
+  /* Dark graphite border between rows */
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+/* Header Styling - Darker background than rows */
+.users-table th {
+  font-weight: 600;
+  background-color: #12141a; /* Deeper black for headers */
+  color: var(--text-main);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.users-table th:nth-child(1) { width: 40%; }
+.users-table th:nth-child(2) { width: 15%; }
+.users-table th:nth-child(3) { width: 15%; }
+.users-table th:nth-child(4) { width: 15%; }
+.users-table th:nth-child(5) { width: 15%; text-align: right; }
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tr:hover td {
+  /* Subtle highlight on hover */
+  background-color: #21262d; 
+  color: var(--text-main);
+}
+
+.role-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Role colors - High contrast text on muted backgrounds */
+.role-badge.tenant_admin {
+  background: rgba(59, 130, 246, 0.15); /* Muted Blue */
+  color: #60a5fa; /* Bright Blue */
+}
+
+.role-badge.super_admin {
+  background: rgba(168, 85, 247, 0.15); /* Muted Purple */
+  color: #c084fc; /* Bright Purple */
+}
+
+.role-badge.user {
+  background: rgba(148, 163, 184, 0.15); /* Muted Slate */
+  color: #cbd5e1; /* Light Slate */
+}
+
+.loading-text,
+.empty-text {
+  padding: 3rem;
+  color: var(--text-light);
+  text-align: center;
+  font-size: 1rem;
+  background-color: var(--surface-white);
+}
